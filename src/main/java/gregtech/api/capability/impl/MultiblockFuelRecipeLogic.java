@@ -17,6 +17,7 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.FluidStack;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -112,6 +113,7 @@ public class MultiblockFuelRecipeLogic extends MultiblockRecipeLogic {
         totalContinuousRunningTime = 0;
     }
 
+    @Nullable
     public String getRecipeFluidInputInfo() {
         IRotorHolder rotorHolder = null;
 

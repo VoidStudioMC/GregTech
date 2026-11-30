@@ -632,10 +632,11 @@ public class MultiblockUIBuilder {
      * <br>
      * Added if structure is formed, the machine is active, and the passed fuelName parameter is not null.
      */
-    public MultiblockUIBuilder addFuelNeededLine(String fuelAmount, int previousRecipeDuration) {
+    public MultiblockUIBuilder addFuelNeededLine(@Nullable String fuelAmount, int previousRecipeDuration) {
         if (!isStructureFormed || !isActive) return this;
-        fuelAmount = getSyncer().syncString(fuelAmount);
+        fuelAmount = getSyncer().syncString(fuelAmount == null ? "" : fuelAmount);
         previousRecipeDuration = getSyncer().syncInt(previousRecipeDuration);
+        if (fuelAmount.isEmpty()) return this;
         addKey(KeyUtil.lang(TextFormatting.GRAY,
                 "gregtech.multiblock.turbine.fuel_needed",
                 KeyUtil.string(TextFormatting.RED, fuelAmount),
