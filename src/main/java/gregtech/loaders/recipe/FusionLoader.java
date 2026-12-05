@@ -139,7 +139,7 @@ public class FusionLoader {
                 .fluidInputs(Materials.Zinc.getFluid(16))
                 .fluidOutputs(Materials.Plutonium239.getFluid(16))
                 .duration(128)
-                .EUt(49152)
+                .EUt(24_576)
                 .EUToStart(120_000_000)
                 .buildAndRegister();
 

@@ -246,7 +246,6 @@ public class MetaTileEntityFusionReactor extends RecipeMapMultiblockController
     protected void formStructure(PatternMatchContext context) {
         long energyStored = this.energyContainer.getEnergyStored();
         super.formStructure(context);
-        this.initializeAbilities();
         ((EnergyContainerHandler) this.energyContainer).setEnergyStored(energyStored);
     }
 
@@ -498,13 +497,12 @@ public class MetaTileEntityFusionReactor extends RecipeMapMultiblockController
         protected void modifyOverclockPre(@NotNull OCParams ocParams, @NotNull RecipePropertyStorage storage) {
             super.modifyOverclockPre(ocParams, storage);
 
-            // Limit the number of OCs to the difference in fusion reactor MK.
-            // I.e., a MK2 reactor can overclock a MK1 recipe once, and a
-            // MK3 reactor can overclock a MK2 recipe once, or a MK1 recipe twice.
+            // Fusion grants one 2x overclock per reactor MK above the recipe's MK.
+            // The overclocking logic still caps the resulting EU/t at the reactor's voltage.
             long euToStart = storage.get(FusionEUToStartProperty.getInstance(), 0L);
-            int fusionTier = FusionEUToStartProperty.getFusionTier(euToStart);
-            if (fusionTier != 0) fusionTier = MetaTileEntityFusionReactor.this.tier - fusionTier;
-            ocParams.setOcAmount(Math.min(fusionTier, ocParams.ocAmount()));
+            int recipeTier = FusionEUToStartProperty.getFusionTier(euToStart);
+            int overclocks = isAllowOverclocking() && recipeTier != 0 ? Math.max(0, tier - recipeTier) : 0;
+            ocParams.setOcAmount(overclocks);
         }
 
         @NotNull
