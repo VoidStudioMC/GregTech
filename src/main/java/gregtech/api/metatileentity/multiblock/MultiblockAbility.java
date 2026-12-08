@@ -43,6 +43,8 @@ public class MultiblockAbility<T> {
 
     public static final MultiblockAbility<IRotorHolder> ROTOR_HOLDER = ability(
             "rotor_holder", IRotorHolder.class);
+    public static final MultiblockAbility<IRotorHolder> WIND_ROTOR_HOLDER = ability(
+            "wind_rotor_holder", IRotorHolder.class);
 
     public static final MultiblockAbility<IFluidTank> PUMP_FLUID_HATCH = ability(
             "pump_fluid_hatch", IFluidTank.class);

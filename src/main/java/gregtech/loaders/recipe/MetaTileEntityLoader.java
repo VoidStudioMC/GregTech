@@ -366,6 +366,14 @@ public class MetaTileEntityLoader {
                 "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.IV].getStackForm(), 'G',
                 new UnificationEntry(OrePrefix.gear, Materials.HSSG), 'S',
                 new UnificationEntry(OrePrefix.gearSmall, Materials.TungstenSteel));
+        ModHandler.addShapedRecipe(true, "wind_rotor_holder_ev", MetaTileEntities.WIND_ROTOR_HOLDER_EV.getStackForm(),
+                "PCP", "MHM", "PCP", 'P', new UnificationEntry(OrePrefix.plate, Materials.Titanium),
+                'C', new UnificationEntry(OrePrefix.circuit, Tier.EV), 'M', MetaItems.ELECTRIC_MOTOR_EV,
+                'H', MetaTileEntities.ROTOR_HOLDER[GTValues.EV].getStackForm());
+        ModHandler.addShapedRecipe(true, "wind_rotor_holder_iv", MetaTileEntities.WIND_ROTOR_HOLDER_IV.getStackForm(),
+                "PCP", "MHM", "PCP", 'P', new UnificationEntry(OrePrefix.plate, Materials.TungstenSteel),
+                'C', new UnificationEntry(OrePrefix.circuit, Tier.IV), 'M', MetaItems.ELECTRIC_MOTOR_IV,
+                'H', MetaTileEntities.ROTOR_HOLDER[GTValues.IV].getStackForm());
         ModHandler.addShapedRecipe(true, "rotor_holder_luv", MetaTileEntities.ROTOR_HOLDER[GTValues.LuV].getStackForm(),
                 "SGS",
                 "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.LuV].getStackForm(), 'G',
@@ -606,6 +614,11 @@ public class MetaTileEntityLoader {
                 new UnificationEntry(OrePrefix.circuit, MarkerMaterials.Tier.EV), 'A',
                 MetaTileEntities.HULL[GTValues.EV].getStackForm(), 'C',
                 new UnificationEntry(OrePrefix.pipeLargeFluid, Materials.StainlessSteel));
+        ModHandler.addShapedRecipe(true, "large_wind_turbine", MetaTileEntities.LARGE_WIND_TURBINE.getStackForm(),
+                "CGC", "MHM", "PGP", 'C', new UnificationEntry(OrePrefix.circuit, Tier.EV),
+                'G', MetaBlocks.TURBINE_CASING.getItemVariant(TITANIUM_GEARBOX), 'M', MetaItems.ELECTRIC_MOTOR_EV,
+                'H', MetaTileEntities.HULL[GTValues.EV].getStackForm(),
+                'P', MetaBlocks.METAL_CASING.getItemVariant(TITANIUM_STABLE));
         ModHandler.addShapedRecipe(true, "large_plasma_turbine", MetaTileEntities.LARGE_PLASMA_TURBINE.getStackForm(),
                 "PSP", "SAS", "CSC", 'S', new UnificationEntry(OrePrefix.gear, Materials.TungstenSteel), 'P',
                 new UnificationEntry(OrePrefix.circuit, MarkerMaterials.Tier.LuV), 'A',

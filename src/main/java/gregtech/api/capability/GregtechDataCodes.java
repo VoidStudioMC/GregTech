@@ -196,6 +196,10 @@ public class GregtechDataCodes {
     public static final int UPDATE_AUTO_PULL = assignId();
     public static final int UPDATE_ONLINE_STATUS = assignId();
 
+    // Rotor holders
+    public static final int ROTOR_COLOR = assignId();
+    public static final int WIND_ROTOR_SPEED = assignId();
+
     // Everything below MUST be last in the class!
     public static final Int2ObjectMap<String> NAMES = new Int2ObjectArrayMap<>();
 

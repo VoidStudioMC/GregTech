@@ -1036,6 +1036,7 @@ public class MetaItem1 extends StandardMetaItem {
 
         // Turbine Rotors: ID 711-715
         TURBINE_ROTOR = addItem(711, "turbine_rotor").addComponents(new TurbineRotorBehavior());
+        WIND_ROTOR = addItem(712, "wind_rotor").addComponents(new TurbineRotorBehavior());
 
         // Battery Hulls: ID 716-730
         BATTERY_HULL_LV = addItem(717, "battery.hull.lv")

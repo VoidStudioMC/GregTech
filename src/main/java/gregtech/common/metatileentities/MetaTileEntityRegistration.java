@@ -65,6 +65,7 @@ import gregtech.common.metatileentities.multi.electric.centralmonitor.MetaTileEn
 import gregtech.common.metatileentities.multi.electric.centralmonitor.MetaTileEntityMonitorScreen;
 import gregtech.common.metatileentities.multi.electric.generator.MetaTileEntityLargeCombustionEngine;
 import gregtech.common.metatileentities.multi.electric.generator.MetaTileEntityLargeTurbine;
+import gregtech.common.metatileentities.multi.electric.generator.MetaTileEntityLargeWindTurbine;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityAutoMaintenanceHatch;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityCleaningMaintenanceHatch;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityComputationHatch;
@@ -86,6 +87,7 @@ import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityPasst
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityReservoirHatch;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityRotorHolder;
 import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntitySubstationEnergyHatch;
+import gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityWindRotorHolder;
 import gregtech.common.metatileentities.multi.multiblockpart.appeng.MetaTileEntityMEInputBus;
 import gregtech.common.metatileentities.multi.multiblockpart.appeng.MetaTileEntityMEInputHatch;
 import gregtech.common.metatileentities.multi.multiblockpart.appeng.MetaTileEntityMEOutputBus;
@@ -883,6 +885,8 @@ final class MetaTileEntityRegistration {
 
         MetaTileEntities.PRIMITIVE_WATER_PUMP = MetaTileEntities.registerMetaTileEntity(10045,
                 new MetaTileEntityPrimitiveWaterPump(gregtechId("primitive_water_pump")));
+        MetaTileEntities.LARGE_WIND_TURBINE = MetaTileEntities.registerMetaTileEntity(10046,
+                new MetaTileEntityLargeWindTurbine(gregtechId("large_wind_turbine")));
     }
 
     /**
@@ -1082,6 +1086,11 @@ final class MetaTileEntityRegistration {
                 new MetaTileEntityHPCACooler(gregtechId("hpca.active_cooler_component"), true));
         MetaTileEntities.HPCA_BRIDGE_COMPONENT = MetaTileEntities.registerMetaTileEntity(11516,
                 new MetaTileEntityHPCABridge(gregtechId("hpca.bridge_component")));
+
+        MetaTileEntities.WIND_ROTOR_HOLDER_EV = MetaTileEntities.registerMetaTileEntity(11517,
+                new MetaTileEntityWindRotorHolder(gregtechId("wind_rotor_holder.ev"), GTValues.EV));
+        MetaTileEntities.WIND_ROTOR_HOLDER_IV = MetaTileEntities.registerMetaTileEntity(11518,
+                new MetaTileEntityWindRotorHolder(gregtechId("wind_rotor_holder.iv"), GTValues.IV));
 
         MetaTileEntities.WOODEN_TANK_VALVE = MetaTileEntities.registerMetaTileEntity(11523,
                 new MetaTileEntityTankValve(gregtechId("tank_valve.wood"), false));

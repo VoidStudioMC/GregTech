@@ -155,6 +155,14 @@ gregtech.multiblock.electric_blast_furnace.description=The Electric Blast Furnac
 gregtech.multiblock.multi_furnace.description=The Multi Smelter is a multiblock structure used for smelting massive amounts of items at once. Different tiers of coils provide a speed boost and energy efficiency gain. 32 is the base value of items smelted per operation, and can be multiplied by using higher level coils.
 gregtech.multiblock.large_boiler.description=Large Boilers are multiblocks that generate steam from an energy source and water. Said energy source is either any Solid Fuel with a Burn Time, or a Diesel/Semi-Fluid Fuel. Can be throttled back to reduce Steam output and Fuel consumption.
 gregtech.multiblock.large_turbine.description=Large Turbines are multiblocks that generate power from steam, gases, and plasma by having them spin the turbine's rotor. Energy output is based on rotor efficiency and current speed of turbine. Gearbox casings are used in the center of the structure.
+gregtech.multiblock.wind_turbine.description=Place an EV or IV wind rotor holder in the middle of the front face and an EV or higher dynamo hatch at the bottom of the back face.
+gregtech.multiblock.wind_turbine.height_range=Wind starts above Y=%s and reaches full strength at Y=%s.
+gregtech.multiblock.wind_turbine.height=Rotor height Y=%s
+gregtech.multiblock.wind_turbine.output=Generating %s
+gregtech.multiblock.wind_turbine.durability=Rotor durability %s
+gregtech.multiblock.wind_turbine.no_rotor=Insert a wind turbine rotor
+gregtech.multiblock.wind_turbine.rotor_facing=Point the rotor holder in the same direction as the controller.
+gregtech.multiblock.wind_turbine.no_wind=The rotor needs sufficient height, open sky and a clear 5×5 area in front.
 gregtech.multiblock.assembly_line.description=The Assembly Line is a large multiblock structure consisting of 5 to 16 "slices". In theory, it's large Assembling Machine, used for creating advanced crafting components.
 gregtech.multiblock.fusion_reactor.luv.description=The Fusion Reactor Mark 1 is a large multiblock structure used for fusing elements into heavier ones. It can only use LuV, ZPM, and UV Energy Hatches. For every Hatch it has, its buffer increases by 10M EU, and has a maximum of 160M.
 gregtech.multiblock.fusion_reactor.zpm.description=The Fusion Reactor Mark 2 is a large multiblock structure used for fusing elements into heavier ones. It can only use ZPM and UV Energy Hatches. For every Hatch it has, its buffer increases by 20M EU, and has a maximum of 320M.
@@ -1116,6 +1124,7 @@ item.gt.tool.aoe.layers=Layers
 
 metaitem.turbine_rotor.name=%s Turbine Rotor
 metaitem.turbine_rotor.tooltip=Turbine Rotors for your power station
+metaitem.wind_rotor.name=%s Wind Turbine Rotor
 
 metaitem.clipboard.name=Clipboard
 metaitem.clipboard.tooltip=Can be written on (without any writing Instrument). Right-click on Wall to place, and Shift-Right-Click to remove
@@ -1530,6 +1539,7 @@ item.material.oreprefix.toolHeadDrill=%s Drill Tip
 item.material.oreprefix.toolHeadChainsaw=%s Chainsaw Tip
 item.material.oreprefix.toolHeadWrench=%s Wrench Tip
 item.material.oreprefix.turbineBlade=%s Turbine Blade
+item.material.oreprefix.windTurbineBlade=%s Wind Turbine Blade
 item.material.oreprefix.block=Block of %s
 item.material.oreprefix.frameGt=%s Frame Box
 item.material.oreprefix.pipeTinyFluid=Tiny %s Fluid Pipe
@@ -4893,6 +4903,7 @@ gregtech.machine.large_combustion_engine.tooltip.boost_extreme=Supply §f80 L/s�
 
 gregtech.machine.large_turbine.steam.name=Large Steam Turbine
 gregtech.machine.large_turbine.gas.name=Large Gas Turbine
+gregtech.machine.large_wind_turbine.name=EV Large Wind Turbine
 gregtech.machine.large_turbine.plasma.name=Large Plasma Turbine
 
 gregtech.machine.large_boiler.bronze.name=Large Bronze Boiler
@@ -5416,6 +5427,8 @@ gregtech.machine.rotor_holder.tooltip2=Holds Rotor in place so it will not fly a
 gregtech.machine.rotor_holder.hv.name=HV Rotor Holder
 gregtech.machine.rotor_holder.ev.name=EV Rotor Holder
 gregtech.machine.rotor_holder.iv.name=IV Rotor Holder
+gregtech.machine.wind_rotor_holder.ev.name=EV Wind Rotor Holder
+gregtech.machine.wind_rotor_holder.iv.name=IV Wind Rotor Holder
 gregtech.machine.rotor_holder.luv.name=LuV Rotor Holder
 gregtech.machine.rotor_holder.zpm.name=ZPM Rotor Holder
 gregtech.machine.rotor_holder.uv.name=UV Rotor Holder

@@ -533,6 +533,7 @@ public final class MetaItems {
             .values().length];
 
     public static MetaItem<?>.MetaValueItem TURBINE_ROTOR;
+    public static MetaItem<?>.MetaValueItem WIND_ROTOR;
 
     public static MetaItem<?>.MetaValueItem ENERGY_MODULE;
     public static MetaItem<?>.MetaValueItem ENERGY_CLUSTER;
@@ -629,6 +630,7 @@ public final class MetaItems {
         orePrefixes.add(OrePrefix.toolHeadWrench);
         orePrefixes.add(OrePrefix.toolHeadBuzzSaw);
         orePrefixes.add(OrePrefix.toolHeadScrewdriver);
+        orePrefixes.add(OrePrefix.windTurbineBlade);
     }
 
     public static void init() {
