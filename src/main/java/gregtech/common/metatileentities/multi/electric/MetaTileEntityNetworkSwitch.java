@@ -75,19 +75,20 @@ public class MetaTileEntityNetworkSwitch extends MetaTileEntityDataBank implemen
 
     @Override
     protected int getEnergyUsage() {
-        return isStructureFormed() ? computationHandler.getEUt() : 0;
+        return isStructureFormed() && isWorkingEnabled() ? computationHandler.getEUt() : 0;
     }
 
     @Override
     public int requestCWUt(int cwut, boolean simulate, @NotNull Collection<IOpticalComputationProvider> seen) {
         seen.add(this);
-        return isActive() && !hasNotEnoughEnergy ? computationHandler.requestCWUt(cwut, simulate, seen) : 0;
+        return isActive() && isWorkingEnabled() && !hasNotEnoughEnergy ?
+                computationHandler.requestCWUt(cwut, simulate, seen) : 0;
     }
 
     @Override
     public int getMaxCWUt(@NotNull Collection<IOpticalComputationProvider> seen) {
         seen.add(this);
-        return isStructureFormed() ? computationHandler.getMaxCWUt(seen) : 0;
+        return isStructureFormed() && isWorkingEnabled() ? computationHandler.getMaxCWUt(seen) : 0;
     }
 
     // allows chaining Network Switches together
