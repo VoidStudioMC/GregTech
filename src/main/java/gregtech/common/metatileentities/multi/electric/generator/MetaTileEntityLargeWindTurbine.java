@@ -52,8 +52,8 @@ import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEnti
 public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                                             implements ITieredMetaTileEntity, IControllable {
 
-    private static final long MAX_OUTPUT = GTValues.V[GTValues.HV];
-    private static final long BASE_OUTPUT = MAX_OUTPUT / 2;
+    private static final long BASE_OUTPUT = GTValues.V[GTValues.EV] / 4;
+    private static final int NEUTRONIUM_ROTOR_POWER = 400;
     private static final int TICKS_PER_DAMAGE = 20;
 
     private MetaTileEntityWindRotorHolder rotorHolder;
@@ -138,12 +138,15 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
     }
 
     private long calculateProduction() {
-        // Use the holder's bonus of ten percentage points per tier above the controller.
-        long peak = Math.min(MAX_OUTPUT,
-                BASE_OUTPUT * rotorHolder.getRotorPower() * rotorHolder.getHolderEfficiency() / 10000);
+        double rotorStrength = MathHelper.clamp(rotorHolder.getRotorPower() / (double) NEUTRONIUM_ROTOR_POWER, 0.0,
+                1.0);
+        int holderTier = rotorHolder.getTier();
+        // Each holder tier multiplies peak output by 3 to 4 depending on the rotor material.
+        double tierMultiplier = Math.pow(3.0 + rotorStrength, holderTier - GTValues.EV);
+        long peak = Math.min(GTValues.VH[holderTier], (long) (BASE_OUTPUT * (1.0 + rotorStrength) * tierMultiplier));
         int maxSpeed = rotorHolder.getMaxRotorHolderSpeed();
         long speed = MathHelper.clamp(rotorHolder.getRotorSpeed(), 0, maxSpeed);
-        return peak * speed * speed / ((long) maxSpeed * maxSpeed);
+        return peak * speed / maxSpeed;
     }
 
     private void setProduction(long output) {
@@ -230,7 +233,7 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.description"));
         tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.height_range", MIN_WIND_HEIGHT, FULL_WIND_HEIGHT));
-        tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.output_limit", MAX_OUTPUT));
+        tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.output_limit"));
     }
 
     @Override

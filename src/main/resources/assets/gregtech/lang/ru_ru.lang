@@ -106,7 +106,7 @@ gregtech.multiblock.large_boiler.description=Большой котел - пре�
 gregtech.multiblock.large_turbine.description=Большая турбина - это многоблочная структура, которые вырабатывают энергию из пара, газов и плазмы, вращая ротор турбины. Выход энергии зависит от КПД ротора и текущей скорости турбины.
 gregtech.multiblock.wind_turbine.description=Поставьте держатель ротора ветряка уровня от EV до UV в центр передней грани, а динамо-люк EV или выше — внизу задней грани.
 gregtech.multiblock.wind_turbine.height_range=Ветер появляется выше Y=%s и достигает полной силы на Y=%s.
-gregtech.multiblock.wind_turbine.output_limit=Предел выработки %s EU/t
+gregtech.multiblock.wind_turbine.output_limit=Лучший ротор даёт до 0,5 А по тиру держателя.
 gregtech.multiblock.wind_turbine.height=Высота оси ротора Y=%s
 gregtech.multiblock.wind_turbine.output=Выработка %s
 gregtech.multiblock.wind_turbine.durability=Прочность ротора %s

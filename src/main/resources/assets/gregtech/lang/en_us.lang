@@ -157,7 +157,7 @@ gregtech.multiblock.large_boiler.description=Large Boilers are multiblocks that 
 gregtech.multiblock.large_turbine.description=Large Turbines are multiblocks that generate power from steam, gases, and plasma by having them spin the turbine's rotor. Energy output is based on rotor efficiency and current speed of turbine. Gearbox casings are used in the center of the structure.
 gregtech.multiblock.wind_turbine.description=Place an EV through UV wind rotor holder in the middle of the front face and an EV or higher dynamo hatch at the bottom of the back face.
 gregtech.multiblock.wind_turbine.height_range=Wind starts above Y=%s and reaches full strength at Y=%s.
-gregtech.multiblock.wind_turbine.output_limit=Generation limit %s EU/t
+gregtech.multiblock.wind_turbine.output_limit=A top-tier rotor can generate half an amp at the rotor holder's tier.
 gregtech.multiblock.wind_turbine.height=Rotor height Y=%s
 gregtech.multiblock.wind_turbine.output=Generating %s
 gregtech.multiblock.wind_turbine.durability=Rotor durability %s
