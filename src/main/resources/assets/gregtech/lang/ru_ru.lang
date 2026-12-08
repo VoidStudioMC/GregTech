@@ -104,8 +104,9 @@ gregtech.multiblock.electric_blast_furnace.description=Электрическа�
 gregtech.multiblock.multi_furnace.description=Мульти-плавильный завод - это многоблочная структура, используемая для одновременной выплавки большого количества изделий. Различные уровни катушек обеспечивают увеличение скорости и повышение энергоэффективности. 32 - это базовое значение предметов, выплавляемых за одну операцию, и его можно умножить, используя катушки более высокого уровня.
 gregtech.multiblock.large_boiler.description=Большой котел - представляет собой многоблочную структуру, которая генерируют пар из источника энергии и воды. Обычно либо твердое топливо, либо горючая жидкость высокой плотности действует как источник энергии для большого котла. Уровни отличаются только кол-вом вырабатываемого пара.
 gregtech.multiblock.large_turbine.description=Большая турбина - это многоблочная структура, которые вырабатывают энергию из пара, газов и плазмы, вращая ротор турбины. Выход энергии зависит от КПД ротора и текущей скорости турбины.
-gregtech.multiblock.wind_turbine.description=Поставьте держатель ротора ветряка EV или IV в центр передней грани, а динамо-люк EV или выше — внизу задней грани.
+gregtech.multiblock.wind_turbine.description=Поставьте держатель ротора ветряка уровня от EV до UV в центр передней грани, а динамо-люк EV или выше — внизу задней грани.
 gregtech.multiblock.wind_turbine.height_range=Ветер появляется выше Y=%s и достигает полной силы на Y=%s.
+gregtech.multiblock.wind_turbine.output_limit=Предел выработки %s EU/t
 gregtech.multiblock.wind_turbine.height=Высота оси ротора Y=%s
 gregtech.multiblock.wind_turbine.output=Выработка %s
 gregtech.multiblock.wind_turbine.durability=Прочность ротора %s
@@ -4732,6 +4733,9 @@ gregtech.machine.rotor_holder.uv.name=Держатель ротора (§3UV§r)
 gregtech.machine.rotor_holder.iv.name=Держатель ротора (§1IV§r)
 gregtech.machine.wind_rotor_holder.ev.name=Держатель ротора ветряка (§5EV§r)
 gregtech.machine.wind_rotor_holder.iv.name=Держатель ротора ветряка (§1IV§r)
+gregtech.machine.wind_rotor_holder.luv.name=Держатель ротора ветряка (§dLuV§r)
+gregtech.machine.wind_rotor_holder.zpm.name=Держатель ротора ветряка (§cZPM§r)
+gregtech.machine.wind_rotor_holder.uv.name=Держатель ротора ветряка (§3UV§r)
 gregtech.machine.rotor_holder.hv.name=Держатель ротора (§6HV§r)
 gregtech.machine.rotor_holder.luv.name=Держатель ротора (§dLuV§r)
 gregtech.machine.maintenance_hatch.name=Люк обслуживания

@@ -211,8 +211,8 @@ public final class MetaTileEntities {
     public static final MetaTileEntitySubstationEnergyHatch[] SUBSTATION_ENERGY_INPUT_HATCH = new MetaTileEntitySubstationEnergyHatch[GTValues.V.length];
     public static final MetaTileEntitySubstationEnergyHatch[] SUBSTATION_ENERGY_OUTPUT_HATCH = new MetaTileEntitySubstationEnergyHatch[GTValues.V.length];
     public static final MetaTileEntityRotorHolder[] ROTOR_HOLDER = new MetaTileEntityRotorHolder[GTValues.V.length - 1];
-    public static MetaTileEntityWindRotorHolder WIND_ROTOR_HOLDER_EV;
-    public static MetaTileEntityWindRotorHolder WIND_ROTOR_HOLDER_IV;
+    public static final MetaTileEntityWindRotorHolder[] WIND_ROTOR_HOLDER =
+            new MetaTileEntityWindRotorHolder[GTValues.UV + 1];
     public static final MetaTileEntityMufflerHatch[] MUFFLER_HATCH = new MetaTileEntityMufflerHatch[GTValues.V.length - 1];
     public static final MetaTileEntityFusionReactor[] FUSION_REACTOR = new MetaTileEntityFusionReactor[3];
     public static MetaTileEntityQuantumStorageController QUANTUM_STORAGE_CONTROLLER;

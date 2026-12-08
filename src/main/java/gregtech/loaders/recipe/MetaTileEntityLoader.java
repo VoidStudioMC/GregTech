@@ -8,6 +8,7 @@ import gregtech.api.recipes.ModHandler;
 import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.MarkerMaterials;
 import gregtech.api.unification.material.MarkerMaterials.Tier;
+import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.ore.OrePrefix;
 import gregtech.api.unification.stack.UnificationEntry;
@@ -29,6 +30,7 @@ import net.minecraftforge.fluids.FluidUtil;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 import static gregtech.common.blocks.BlockBoilerCasing.BoilerCasingType.*;
 import static gregtech.common.blocks.BlockFireboxCasing.FireboxCasingType.*;
@@ -44,6 +46,22 @@ import static gregtech.common.blocks.BlockWireCoil.CoilType.CUPRONICKEL;
 import static gregtech.loaders.recipe.CraftingComponent.*;
 
 public class MetaTileEntityLoader {
+
+    private static void addRotorHolderRecipes(int tier, Material gearMaterial, Material smallGearMaterial) {
+        String voltageName = GTValues.VN[tier].toLowerCase(Locale.ROOT);
+        ItemStack hull = MetaTileEntities.HULL[tier].getStackForm();
+        UnificationEntry gear = new UnificationEntry(OrePrefix.gear, gearMaterial);
+        UnificationEntry smallGear = new UnificationEntry(OrePrefix.gearSmall, smallGearMaterial);
+
+        ModHandler.addShapedRecipe(true, "rotor_holder_" + voltageName,
+                MetaTileEntities.ROTOR_HOLDER[tier].getStackForm(),
+                "SGS", "GHG", "SGS", 'H', hull, 'G', gear, 'S', smallGear);
+        if (tier >= GTValues.EV) {
+            ModHandler.addShapedRecipe(true, "wind_rotor_holder_" + voltageName,
+                    MetaTileEntities.WIND_ROTOR_HOLDER[tier].getStackForm(),
+                    "GSG", "SHS", "GSG", 'H', hull, 'G', gear, 'S', smallGear);
+        }
+    }
 
     public static void init() {
         ModHandler.addShapedRecipe(true, "casing_ulv", MetaBlocks.MACHINE_CASING.getItemVariant(ULV), "PPP", "PwP",
@@ -351,44 +369,12 @@ public class MetaTileEntityLoader {
                 MetaBlocks.METAL_CASING.getItemVariant(STEEL_SOLID),
                 MetaBlocks.WARNING_SIGN.getItemVariant(NOISE_HAZARD));
 
-        ModHandler.addShapedRecipe(true, "rotor_holder_hv", MetaTileEntities.ROTOR_HOLDER[GTValues.HV].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.HV].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.BlackSteel), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.StainlessSteel));
-        ModHandler.addShapedRecipe(true, "rotor_holder_ev", MetaTileEntities.ROTOR_HOLDER[GTValues.EV].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.EV].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.Ultimet), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.Titanium));
-        ModHandler.addShapedRecipe(true, "rotor_holder_iv", MetaTileEntities.ROTOR_HOLDER[GTValues.IV].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.IV].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.HSSG), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.TungstenSteel));
-        ModHandler.addShapedRecipe(true, "wind_rotor_holder_ev", MetaTileEntities.WIND_ROTOR_HOLDER_EV.getStackForm(),
-                "PCP", "MHM", "PCP", 'P', new UnificationEntry(OrePrefix.plate, Materials.Titanium),
-                'C', new UnificationEntry(OrePrefix.circuit, Tier.EV), 'M', MetaItems.ELECTRIC_MOTOR_EV,
-                'H', MetaTileEntities.ROTOR_HOLDER[GTValues.EV].getStackForm());
-        ModHandler.addShapedRecipe(true, "wind_rotor_holder_iv", MetaTileEntities.WIND_ROTOR_HOLDER_IV.getStackForm(),
-                "PCP", "MHM", "PCP", 'P', new UnificationEntry(OrePrefix.plate, Materials.TungstenSteel),
-                'C', new UnificationEntry(OrePrefix.circuit, Tier.IV), 'M', MetaItems.ELECTRIC_MOTOR_IV,
-                'H', MetaTileEntities.ROTOR_HOLDER[GTValues.IV].getStackForm());
-        ModHandler.addShapedRecipe(true, "rotor_holder_luv", MetaTileEntities.ROTOR_HOLDER[GTValues.LuV].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.LuV].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.Ruthenium), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.RhodiumPlatedPalladium));
-        ModHandler.addShapedRecipe(true, "rotor_holder_zpm", MetaTileEntities.ROTOR_HOLDER[GTValues.ZPM].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.ZPM].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.Trinium), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.NaquadahAlloy));
-        ModHandler.addShapedRecipe(true, "rotor_holder_uv", MetaTileEntities.ROTOR_HOLDER[GTValues.UV].getStackForm(),
-                "SGS",
-                "GHG", "SGS", 'H', MetaTileEntities.HULL[GTValues.UV].getStackForm(), 'G',
-                new UnificationEntry(OrePrefix.gear, Materials.Tritanium), 'S',
-                new UnificationEntry(OrePrefix.gearSmall, Materials.Darmstadtium));
+        addRotorHolderRecipes(GTValues.HV, Materials.BlackSteel, Materials.StainlessSteel);
+        addRotorHolderRecipes(GTValues.EV, Materials.Ultimet, Materials.Titanium);
+        addRotorHolderRecipes(GTValues.IV, Materials.HSSG, Materials.TungstenSteel);
+        addRotorHolderRecipes(GTValues.LuV, Materials.Ruthenium, Materials.RhodiumPlatedPalladium);
+        addRotorHolderRecipes(GTValues.ZPM, Materials.Trinium, Materials.NaquadahAlloy);
+        addRotorHolderRecipes(GTValues.UV, Materials.Tritanium, Materials.Darmstadtium);
 
         ModHandler.addShapedRecipe(true, "maintenance_hatch", MetaTileEntities.MAINTENANCE_HATCH.getStackForm(), "dwx",
                 "hHc", "fsr", 'H', MetaTileEntities.HULL[GTValues.LV].getStackForm());

@@ -31,6 +31,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.Capability;
@@ -51,7 +52,8 @@ import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEnti
 public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                                             implements ITieredMetaTileEntity, IControllable {
 
-    private static final long BASE_OUTPUT = GTValues.V[GTValues.EV] / 2;
+    private static final long MAX_OUTPUT = GTValues.V[GTValues.HV];
+    private static final long BASE_OUTPUT = MAX_OUTPUT / 2;
     private static final int TICKS_PER_DAMAGE = 20;
 
     private MetaTileEntityWindRotorHolder rotorHolder;
@@ -85,9 +87,8 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                 .where('G',
                         states(MetaBlocks.TURBINE_CASING
                                 .getState(BlockTurbineCasing.TurbineCasingType.TITANIUM_GEARBOX)))
-                .where('R',
-                        metaTileEntities(MetaTileEntities.WIND_ROTOR_HOLDER_EV, MetaTileEntities.WIND_ROTOR_HOLDER_IV)
-                                .addTooltips("gregtech.multiblock.wind_turbine.rotor_facing"))
+                .where('R', metaTileEntities(MetaTileEntities.WIND_ROTOR_HOLDER)
+                        .addTooltips("gregtech.multiblock.wind_turbine.rotor_facing"))
                 .where('S', selfPredicate())
                 .where('O', metaTileEntities(MultiblockAbility.REGISTRY.get(MultiblockAbility.OUTPUT_ENERGY).stream()
                         .filter(mte -> mte instanceof ITieredMetaTileEntity tiered && tiered.getTier() >= getTier())
@@ -121,8 +122,7 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
         long produced = 0;
         if (canDriveRotor(rotorHolder) && energyOutput.getEnergyStored() < energyOutput.getEnergyCapacity()) {
             long ratedOutput = energyOutput.getOutputVoltage() * energyOutput.getOutputAmperage();
-            long rotorOutput = BASE_OUTPUT * rotorHolder.getTotalPower() * rotorHolder.getRotorSpeed() /
-                    (100L * rotorHolder.getMaxRotorHolderSpeed());
+            long rotorOutput = calculateProduction();
             if (rotorOutput > 0 && ratedOutput > 0) {
                 produced = energyOutput.addEnergy(Math.min(rotorOutput, ratedOutput));
             }
@@ -135,6 +135,15 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
             }
         }
         setProduction(produced);
+    }
+
+    private long calculateProduction() {
+        // Use the holder's bonus of ten percentage points per tier above the controller.
+        long peak = Math.min(MAX_OUTPUT,
+                BASE_OUTPUT * rotorHolder.getRotorPower() * rotorHolder.getHolderEfficiency() / 10000);
+        int maxSpeed = rotorHolder.getMaxRotorHolderSpeed();
+        long speed = MathHelper.clamp(rotorHolder.getRotorSpeed(), 0, maxSpeed);
+        return peak * speed * speed / ((long) maxSpeed * maxSpeed);
     }
 
     private void setProduction(long output) {
@@ -221,6 +230,7 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
         super.addInformation(stack, world, tooltip, advanced);
         tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.description"));
         tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.height_range", MIN_WIND_HEIGHT, FULL_WIND_HEIGHT));
+        tooltip.add(I18n.format("gregtech.multiblock.wind_turbine.output_limit", MAX_OUTPUT));
     }
 
     @Override

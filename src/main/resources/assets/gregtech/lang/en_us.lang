@@ -155,8 +155,9 @@ gregtech.multiblock.electric_blast_furnace.description=The Electric Blast Furnac
 gregtech.multiblock.multi_furnace.description=The Multi Smelter is a multiblock structure used for smelting massive amounts of items at once. Different tiers of coils provide a speed boost and energy efficiency gain. 32 is the base value of items smelted per operation, and can be multiplied by using higher level coils.
 gregtech.multiblock.large_boiler.description=Large Boilers are multiblocks that generate steam from an energy source and water. Said energy source is either any Solid Fuel with a Burn Time, or a Diesel/Semi-Fluid Fuel. Can be throttled back to reduce Steam output and Fuel consumption.
 gregtech.multiblock.large_turbine.description=Large Turbines are multiblocks that generate power from steam, gases, and plasma by having them spin the turbine's rotor. Energy output is based on rotor efficiency and current speed of turbine. Gearbox casings are used in the center of the structure.
-gregtech.multiblock.wind_turbine.description=Place an EV or IV wind rotor holder in the middle of the front face and an EV or higher dynamo hatch at the bottom of the back face.
+gregtech.multiblock.wind_turbine.description=Place an EV through UV wind rotor holder in the middle of the front face and an EV or higher dynamo hatch at the bottom of the back face.
 gregtech.multiblock.wind_turbine.height_range=Wind starts above Y=%s and reaches full strength at Y=%s.
+gregtech.multiblock.wind_turbine.output_limit=Generation limit %s EU/t
 gregtech.multiblock.wind_turbine.height=Rotor height Y=%s
 gregtech.multiblock.wind_turbine.output=Generating %s
 gregtech.multiblock.wind_turbine.durability=Rotor durability %s
@@ -5429,6 +5430,9 @@ gregtech.machine.rotor_holder.ev.name=EV Rotor Holder
 gregtech.machine.rotor_holder.iv.name=IV Rotor Holder
 gregtech.machine.wind_rotor_holder.ev.name=EV Wind Rotor Holder
 gregtech.machine.wind_rotor_holder.iv.name=IV Wind Rotor Holder
+gregtech.machine.wind_rotor_holder.luv.name=LuV Wind Rotor Holder
+gregtech.machine.wind_rotor_holder.zpm.name=ZPM Wind Rotor Holder
+gregtech.machine.wind_rotor_holder.uv.name=UV Wind Rotor Holder
 gregtech.machine.rotor_holder.luv.name=LuV Rotor Holder
 gregtech.machine.rotor_holder.zpm.name=ZPM Rotor Holder
 gregtech.machine.rotor_holder.uv.name=UV Rotor Holder

@@ -1087,10 +1087,13 @@ final class MetaTileEntityRegistration {
         MetaTileEntities.HPCA_BRIDGE_COMPONENT = MetaTileEntities.registerMetaTileEntity(11516,
                 new MetaTileEntityHPCABridge(gregtechId("hpca.bridge_component")));
 
-        MetaTileEntities.WIND_ROTOR_HOLDER_EV = MetaTileEntities.registerMetaTileEntity(11517,
-                new MetaTileEntityWindRotorHolder(gregtechId("wind_rotor_holder.ev"), GTValues.EV));
-        MetaTileEntities.WIND_ROTOR_HOLDER_IV = MetaTileEntities.registerMetaTileEntity(11518,
-                new MetaTileEntityWindRotorHolder(gregtechId("wind_rotor_holder.iv"), GTValues.IV));
+        // Wind Rotor Holders, IDs 11517-11521
+        for (int tier = GTValues.EV; tier < MetaTileEntities.WIND_ROTOR_HOLDER.length; tier++) {
+            String voltageName = GTValues.VN[tier].toLowerCase(java.util.Locale.ROOT);
+            MetaTileEntities.WIND_ROTOR_HOLDER[tier] = MetaTileEntities.registerMetaTileEntity(
+                    11517 + tier - GTValues.EV,
+                    new MetaTileEntityWindRotorHolder(gregtechId("wind_rotor_holder." + voltageName), tier));
+        }
 
         MetaTileEntities.WOODEN_TANK_VALVE = MetaTileEntities.registerMetaTileEntity(11523,
                 new MetaTileEntityTankValve(gregtechId("tank_valve.wood"), false));
