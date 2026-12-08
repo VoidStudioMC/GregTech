@@ -54,6 +54,13 @@ Something is missing? Thought about a cool feature idea? Of course there's a tem
 Know how to mod or at least code? Then don't hesitate and jump to Discord channel, contact the Maintainer to discuss possible contribution.
 Anything else? Sure come to [Discord](https://discord.gg/bWSWuYvURP).
 
+### Branches and releases for the VoidStudio fork
+
+- **Features.** Start `feature/<name>` from `develop` and open the pull request against `develop`.
+- **Releases.** Merge `develop` into `master` through a pull request. If the release needs a stabilization period, cut `release/<version>` from `develop` and use it for the pull request instead. Use a merge commit so the histories stay connected. After verification, tag the release commit on `master` as `vX.Y.Z` and push the tag to trigger publication. Merge `master` back into `develop` to bring in release fixes.
+- **Hotfixes for the latest release.** Start `hotfix/<name>` from `master` when it points to the deployed release. Merge the patch into `master`, tag the resulting commit with the next patch version, and merge `master` back into `develop` and any open release branch that needs the fix.
+- **Hotfixes for a release behind `master`.** Start `support/X.Y` from the deployed tag when that release line first needs a patch. If it predates release tagging, use the commit that built the deployed artifact. Branch the hotfix from `support/X.Y`, merge it back there, and tag the patch release on that branch. Cherry-pick the specific fix into newer lines where it applies.
+
 ## Credited Works
 Heating Coil Textures, Wooden Forms, World Accelerators, and the Extreme Combustion Engine are from the **[GregTech: New Horizons Modpack](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons)**.
 
