@@ -52,7 +52,6 @@ import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEnti
 public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                                             implements ITieredMetaTileEntity, IControllable {
 
-    private static final long BASE_OUTPUT = GTValues.V[GTValues.EV] / 4;
     private static final int NEUTRONIUM_ROTOR_POWER = 400;
     private static final int TICKS_PER_DAMAGE = 20;
 
@@ -141,9 +140,9 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
         double rotorStrength = MathHelper.clamp(rotorHolder.getRotorPower() / (double) NEUTRONIUM_ROTOR_POWER, 0.0,
                 1.0);
         int holderTier = rotorHolder.getTier();
-        // Each holder tier multiplies peak output by 3 to 4 depending on the rotor material.
-        double tierMultiplier = Math.pow(3.0 + rotorStrength, holderTier - GTValues.EV);
-        long peak = Math.min(GTValues.VH[holderTier], (long) (BASE_OUTPUT * (1.0 + rotorStrength) * tierMultiplier));
+        double evOutput = GTValues.VH[GTValues.EV] * (0.75 + 0.25 * rotorStrength);
+        double tierMultiplier = Math.pow(2.75 + 1.25 * rotorStrength, holderTier - GTValues.EV);
+        long peak = Math.min(GTValues.VH[holderTier], (long) (evOutput * tierMultiplier));
         int maxSpeed = rotorHolder.getMaxRotorHolderSpeed();
         long speed = MathHelper.clamp(rotorHolder.getRotorSpeed(), 0, maxSpeed);
         return peak * speed / maxSpeed;

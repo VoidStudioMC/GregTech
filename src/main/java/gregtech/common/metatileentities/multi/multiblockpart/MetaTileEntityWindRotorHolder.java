@@ -99,7 +99,9 @@ public class MetaTileEntityWindRotorHolder extends MetaTileEntityRotorHolder imp
         int target = 0;
         if (getController() instanceof MetaTileEntityLargeWindTurbine turbine && turbine.canDriveRotor(this)) {
             int height = MathHelper.clamp(getPos().getY(), MIN_WIND_HEIGHT, FULL_WIND_HEIGHT);
-            target = getMaxRotorHolderSpeed() * (height - MIN_WIND_HEIGHT) / (FULL_WIND_HEIGHT - MIN_WIND_HEIGHT);
+            double heightFactor = (height - MIN_WIND_HEIGHT) / (double) (FULL_WIND_HEIGHT - MIN_WIND_HEIGHT);
+            double windStrength = heightFactor * (2.0 - heightFactor);
+            target = (int) (getMaxRotorHolderSpeed() * windStrength);
         }
 
         if (!hasRotor()) {
