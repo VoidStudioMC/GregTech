@@ -1,5 +1,6 @@
 package gregtech.loaders.recipe.handlers;
 
+import gregtech.api.GTValues;
 import gregtech.api.recipes.ModHandler;
 import gregtech.api.recipes.RecipeBuilder;
 import gregtech.api.recipes.RecipeMaps;
@@ -41,6 +42,7 @@ public class PartsRecipeHandler {
         OrePrefix.plateDense.addProcessingHandler(PropertyKey.DUST, PartsRecipeHandler::processPlateDense);
 
         OrePrefix.turbineBlade.addProcessingHandler(PropertyKey.INGOT, PartsRecipeHandler::processTurbine);
+        OrePrefix.windTurbineBlade.addProcessingHandler(PropertyKey.INGOT, PartsRecipeHandler::processWindTurbine);
         OrePrefix.rotor.addProcessingHandler(PropertyKey.INGOT, PartsRecipeHandler::processRotor);
         OrePrefix.bolt.addProcessingHandler(PropertyKey.DUST, PartsRecipeHandler::processBolt);
         OrePrefix.screw.addProcessingHandler(PropertyKey.DUST, PartsRecipeHandler::processScrew);
@@ -610,6 +612,28 @@ public class PartsRecipeHandler {
                     .duration((int) Math.max(material.getMass() * 0.95f, 1f))
                     .buildAndRegister();
         }
+    }
+
+    private static void processWindTurbine(OrePrefix bladePrefix, Material material, IngotProperty property) {
+        long voltage = GTValues.VA[Math.max(GTValues.EV, material.getWorkingTier())];
+        // Dense plates stack to seven, so the assembler takes them in two slots.
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(OrePrefix.plateDense, material, 7)
+                .input(OrePrefix.plateDense, material, 2)
+                .input(OrePrefix.stickLong, material, 3)
+                .output(bladePrefix, material)
+                .duration(200)
+                .EUt(voltage)
+                .buildAndRegister();
+
+        ItemStack rotor = MetaItems.WIND_ROTOR.getStackForm();
+        AbstractMaterialPartBehavior.setPartMaterial(rotor, material);
+        RecipeMaps.ASSEMBLER_RECIPES.recipeBuilder()
+                .input(bladePrefix, material, 4)
+                .outputs(rotor)
+                .duration(200)
+                .EUt(voltage)
+                .buildAndRegister();
     }
 
     public static void processTurbine(OrePrefix toolPrefix, Material material, IngotProperty property) {

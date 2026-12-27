@@ -1,0 +1,38 @@
+{
+  "textures": {
+    "particle": "gregtech:blocks/casings/voltage/lv/side",
+    "case": "gregtech:blocks/casings/voltage/lv/side",
+    "rotor": "gregtech:items/material_sets/dull/rotor",
+    "screen": "minecraft:blocks/lapis_block"
+  },
+  "elements": [
+    {
+      "from": [5.5, 0, 6.5], "to": [10.5, 11, 9.5],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#case"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#case"},
+        "west": {"texture": "#case"}, "east": {"texture": "#case"},
+        "up": {"texture": "#case"}, "down": {"texture": "#case"}
+      }
+    },
+    {
+      "from": [6.5, 3, 6.4], "to": [9.5, 5, 9.6],
+      "faces": {
+        "north": {"texture": "#screen"}, "south": {"texture": "#screen"}
+      }
+    },
+    {
+      "from": [3, 6, 6], "to": [13, 16, 10],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rotor"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rotor"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {"rotation": [0, 0, -20], "scale": [0.94, 0.94, 0.94]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 3, 1], "scale": [0.7, 0.7, 0.7]},
+    "firstperson_righthand": {"rotation": [0, -25, 0], "translation": [1, 2, 0], "scale": [0.7, 0.7, 0.7]}
+  }
+}

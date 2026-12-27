@@ -2,7 +2,6 @@ package gregtech.common.metatileentities.multi.multiblockpart;
 
 import gregtech.api.capability.GregtechDataCodes;
 import gregtech.api.capability.IRotorHolder;
-import gregtech.api.capability.impl.MultiblockFuelRecipeLogic;
 import gregtech.api.capability.impl.NotifiableItemStackHandler;
 import gregtech.api.damagesources.DamageSources;
 import gregtech.api.metatileentity.ITieredMetaTileEntity;
@@ -15,6 +14,7 @@ import gregtech.api.mui.GTGuiTextures;
 import gregtech.api.mui.GTGuis;
 import gregtech.api.util.RelativeDirection;
 import gregtech.client.renderer.texture.Textures;
+import gregtech.common.items.MetaItems;
 import gregtech.common.items.behaviors.AbstractMaterialPartBehavior;
 import gregtech.common.items.behaviors.TurbineRotorBehavior;
 import gregtech.common.metatileentities.multi.electric.generator.MetaTileEntityLargeTurbine;
@@ -127,17 +127,19 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
         super.update();
         if (getWorld().isRemote) return;
 
-        if (getOffsetTimer() % 20 == 0) {
-            boolean isFrontFree = checkTurbineFaceFree();
+        if (isFirstTick() || getOffsetTimer() % 20 == 0) {
+            boolean isFrontFree = checkRotorFaceFree();
             if (isFrontFree != this.frontFaceFree) {
                 this.frontFaceFree = isFrontFree;
                 writeCustomData(GregtechDataCodes.FRONT_FACE_FREE, buf -> buf.writeBoolean(this.frontFaceFree));
             }
         }
 
-        MetaTileEntityLargeTurbine controller = (MetaTileEntityLargeTurbine) getController();
+        updateRotor();
+    }
 
-        if (controller != null && controller.isActive()) {
+    protected void updateRotor() {
+        if (getController() instanceof MetaTileEntityLargeTurbine controller && controller.isActive()) {
             if (currentSpeed < maxSpeed) {
                 setCurrentSpeed(currentSpeed + SPEED_INCREMENT);
             }
@@ -183,7 +185,7 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
         return frontFaceFree;
     }
 
-    private boolean checkTurbineFaceFree() {
+    protected boolean checkRotorFaceFree() {
         final EnumFacing front = getFrontFacing();
         // this can be anything really, as long as it is not up/down when on Y axis
         final EnumFacing upwards = front.getAxis() == EnumFacing.Axis.Y ? EnumFacing.NORTH : EnumFacing.UP;
@@ -225,11 +227,22 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
     }
 
     protected void setRotorColor(int color) {
+        if (this.rotorColor == color) return;
         this.rotorColor = color;
+        World world = getWorld();
+        if (world != null && !world.isRemote) {
+            writeCustomData(GregtechDataCodes.ROTOR_COLOR, buf -> buf.writeInt(color));
+        }
     }
 
     protected int getRotorColor() {
         return rotorColor;
+    }
+
+    @Nullable
+    protected TurbineRotorBehavior getRotorBehavior(ItemStack stack) {
+        if (MetaItems.WIND_ROTOR != null && MetaItems.WIND_ROTOR.isItemEqual(stack)) return null;
+        return TurbineRotorBehavior.getInstanceFor(stack);
     }
 
     @Override
@@ -347,6 +360,9 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
             scheduleRenderUpdate();
         } else if (dataId == GregtechDataCodes.FRONT_FACE_FREE) {
             this.frontFaceFree = buf.readBoolean();
+        } else if (dataId == GregtechDataCodes.ROTOR_COLOR) {
+            this.rotorColor = buf.readInt();
+            scheduleRenderUpdate();
         }
     }
 
@@ -371,6 +387,10 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
     public void renderMetaTileEntity(CCRenderState renderState, Matrix4 translation, IVertexOperation[] pipeline) {
         super.renderMetaTileEntity(renderState, translation, pipeline);
         Textures.ROTOR_HOLDER_OVERLAY.renderSided(getFrontFacing(), renderState, translation, pipeline);
+        renderRotor(renderState, translation, pipeline);
+    }
+
+    protected void renderRotor(CCRenderState renderState, Matrix4 translation, IVertexOperation[] pipeline) {
         Textures.LARGE_TURBINE_ROTOR_RENDERER.renderSided(renderState, translation, pipeline, getFrontFacing(),
                 getController() != null, hasRotor(), isRotorSpinning, getRotorColor());
     }
@@ -399,18 +419,11 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
         }
 
         @Nullable
-        private ItemStack getTurbineStack() {
-            if (!hasRotor())
-                return null;
-            return getStackInSlot(0);
-        }
-
-        @Nullable
         private TurbineRotorBehavior getTurbineBehavior() {
             ItemStack stack = getStackInSlot(0);
             if (stack.isEmpty()) return null;
 
-            return TurbineRotorBehavior.getInstanceFor(stack);
+            return getRotorBehavior(stack);
         }
 
         @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -435,42 +448,41 @@ public class MetaTileEntityRotorHolder extends MetaTileEntityMultiblockNotifiabl
             if (!hasRotor()) return -1;
 
             // noinspection ConstantConditions
-            return getTurbineBehavior().getRotorEfficiency(getTurbineStack());
+            return TurbineRotorBehavior.getRotorEfficiency(getStackInSlot(0));
         }
 
         private int getRotorPower() {
             if (!hasRotor()) return -1;
 
             // noinspection ConstantConditions
-            return getTurbineBehavior().getRotorPower(getTurbineStack());
+            return TurbineRotorBehavior.getRotorPower(getStackInSlot(0));
         }
 
         private void damageRotor(int damageAmount) {
-            if (!hasRotor()) return;
+            TurbineRotorBehavior behavior = getTurbineBehavior();
+            if (behavior == null) return;
+            ItemStack stack = getStackInSlot(0);
 
-            if (getTurbineBehavior().getPartMaxDurability(getTurbineStack()) <=
-                    AbstractMaterialPartBehavior.getPartDamage(getTurbineStack()) + damageAmount) {
-                var holder = (MultiblockFuelRecipeLogic) getController().getRecipeLogic();
-                if (holder != null && holder.isWorking()) {
-                    holder.invalidate();
+            if (getController() instanceof MetaTileEntityLargeTurbine turbine &&
+                    behavior.getPartMaxDurability(stack) <= AbstractMaterialPartBehavior.getPartDamage(stack) +
+                            damageAmount) {
+                var logic = turbine.getRecipeLogic();
+                if (logic != null && logic.isWorking()) {
+                    logic.invalidate();
                 }
             }
 
-            // noinspection ConstantConditions
-            getTurbineBehavior().applyRotorDamage(getStackInSlot(0), damageAmount);
+            behavior.applyRotorDamage(stack, damageAmount);
+            if (stack.isEmpty()) {
+                setStackInSlot(0, ItemStack.EMPTY);
+            } else {
+                markDirty();
+            }
         }
 
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            return TurbineRotorBehavior.getInstanceFor(stack) != null && super.isItemValid(slot, stack);
-        }
-
-        @NotNull
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            ItemStack itemStack = super.extractItem(slot, amount, simulate);
-            if (!simulate && itemStack != ItemStack.EMPTY) setRotorColor(-1);
-            return itemStack;
+            return getRotorBehavior(stack) != null && super.isItemValid(slot, stack);
         }
     }
 }

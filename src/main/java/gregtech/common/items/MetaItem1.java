@@ -33,6 +33,7 @@ import gregtech.common.covers.filter.SimpleItemFilter;
 import gregtech.common.covers.filter.SmartItemFilter;
 import gregtech.common.creativetab.GTCreativeTabs;
 import gregtech.common.entities.GTBoatEntity.GTBoatType;
+import gregtech.common.items.behaviors.AnemometerBehavior;
 import gregtech.common.items.behaviors.ClipboardBehavior;
 import gregtech.common.items.behaviors.ColorSprayBehaviour;
 import gregtech.common.items.behaviors.DataItemBehavior;
@@ -882,6 +883,11 @@ public class MetaItem1 extends StandardMetaItem {
                 .addComponents(new DoorBehavior(MetaBlocks.TREATED_WOOD_DOOR)).setBurnValue(200)
                 .setCreativeTabs(GTCreativeTabs.TAB_GREGTECH_DECORATIONS);
 
+        ANEMOMETER = addItem(477, "anemometer")
+                .addComponents(new AnemometerBehavior())
+                .setMaxStackSize(1)
+                .setCreativeTabs(GTCreativeTabs.TAB_GREGTECH_TOOLS);
+
         // Misc Crafting Items: ID 491-515
         ENERGIUM_DUST = addItem(491, "energium_dust");
         ENGRAVED_LAPOTRON_CHIP = addItem(492, "engraved.lapotron_chip");
@@ -1036,6 +1042,7 @@ public class MetaItem1 extends StandardMetaItem {
 
         // Turbine Rotors: ID 711-715
         TURBINE_ROTOR = addItem(711, "turbine_rotor").addComponents(new TurbineRotorBehavior());
+        WIND_ROTOR = addItem(712, "wind_rotor").addComponents(new TurbineRotorBehavior());
 
         // Battery Hulls: ID 716-730
         BATTERY_HULL_LV = addItem(717, "battery.hull.lv")

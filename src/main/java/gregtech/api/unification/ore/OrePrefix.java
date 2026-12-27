@@ -146,7 +146,7 @@ public class OrePrefix {
 
     // 9 Plates combined in one Item.
     public static final OrePrefix plateDense = new OrePrefix("plateDense", M * 9, null, MaterialIconType.plateDense,
-            ENABLE_UNIFICATION, mat -> mat.hasFlag(GENERATE_DENSE));
+            ENABLE_UNIFICATION, mat -> mat.hasFlag(GENERATE_DENSE) || Conditions.canMakeTurbineBlade.test(mat));
     // 2 Plates combined in one Item
     public static final OrePrefix plateDouble = new OrePrefix("plateDouble", M * 2, null, MaterialIconType.plateDouble,
             ENABLE_UNIFICATION, hasIngotProperty
@@ -164,7 +164,7 @@ public class OrePrefix {
 
     // Stick made of an Ingot.
     public static final OrePrefix stickLong = new OrePrefix("stickLong", M, null, MaterialIconType.stickLong,
-            ENABLE_UNIFICATION, mat -> mat.hasFlag(GENERATE_LONG_ROD));
+            ENABLE_UNIFICATION, mat -> mat.hasFlag(GENERATE_LONG_ROD) || Conditions.canMakeTurbineBlade.test(mat));
     // Stick made of half an Ingot. Introduced by Eloraam
     public static final OrePrefix stick = new OrePrefix("stick", M / 2, null, MaterialIconType.stick,
             ENABLE_UNIFICATION, mat -> mat.hasFlag(GENERATE_ROD));
@@ -221,8 +221,9 @@ public class OrePrefix {
             hasNoCraftingToolProperty.and(mat -> mat.hasFlag(GENERATE_PLATE)));
     // made of 5 Ingots.
     public static final OrePrefix turbineBlade = new OrePrefix("turbineBlade", M * 10, null,
-            MaterialIconType.turbineBlade, ENABLE_UNIFICATION, hasRotorProperty
-                    .and(m -> m.hasFlags(GENERATE_BOLT_SCREW, GENERATE_PLATE) && !m.hasProperty(PropertyKey.GEM)));
+            MaterialIconType.turbineBlade, ENABLE_UNIFICATION, Conditions.canMakeTurbineBlade);
+    public static final OrePrefix windTurbineBlade = new OrePrefix("windTurbineBlade", M * 84, null,
+            MaterialIconType.turbineBlade, ENABLE_UNIFICATION, turbineBlade::doGenerateItem);
 
     public static final OrePrefix paneGlass = new OrePrefix("paneGlass", -1, MarkerMaterials.Color.Colorless, null,
             SELF_REFERENCING, null);
@@ -344,6 +345,8 @@ public class OrePrefix {
         public static final Predicate<Material> hasIngotProperty = mat -> mat.hasProperty(PropertyKey.INGOT);
         public static final Predicate<Material> hasBlastProperty = mat -> mat.hasProperty(PropertyKey.BLAST);
         public static final Predicate<Material> hasRotorProperty = mat -> mat.hasProperty(PropertyKey.ROTOR);
+        private static final Predicate<Material> canMakeTurbineBlade = hasRotorProperty
+                .and(mat -> mat.hasFlags(GENERATE_BOLT_SCREW, GENERATE_PLATE) && !mat.hasProperty(PropertyKey.GEM));
     }
 
     public static void init() {

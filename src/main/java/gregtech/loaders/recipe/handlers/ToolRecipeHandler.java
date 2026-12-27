@@ -20,6 +20,7 @@ import gregtech.common.ConfigHolder;
 import gregtech.common.crafting.ToolHeadReplaceRecipe;
 import gregtech.common.items.MetaItems;
 import gregtech.common.items.ToolItems;
+import gregtech.common.metatileentities.MetaTileEntities;
 
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -442,6 +443,13 @@ public class ToolRecipeHandler {
     }
 
     private static void registerElectricRecipes() {
+        ModHandler.addShapedRecipe("anemometer", MetaItems.ANEMOMETER.getStackForm(),
+                " R ", " M ", " CH",
+                'R', new UnificationEntry(OrePrefix.rotor, Materials.Aluminium),
+                'M', MetaItems.ELECTRIC_MOTOR_LV.getStackForm(),
+                'C', new UnificationEntry(OrePrefix.circuit, MarkerMaterials.Tier.LV),
+                'H', MetaTileEntities.HULL[LV].getStackForm());
+
         for (MetaValueItem batteryItem : batteryItems.get(LV)) {
             if (ConfigHolder.tools.enableProspectors) {
                 ModHandler.addShapedEnergyTransferRecipe("prospector_lv_" + batteryItem.unlocalizedName,
