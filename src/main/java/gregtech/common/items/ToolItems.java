@@ -30,6 +30,7 @@ import java.util.List;
 public final class ToolItems {
 
     private static final List<IGTTool> TOOLS = new ArrayList<>();
+    public static ItemVajra VAJRA;
     public static IGTTool SWORD;
     public static IGTTool PICKAXE;
     public static IGTTool SHOVEL;
@@ -73,6 +74,7 @@ public final class ToolItems {
     }
 
     public static void init() {
+        VAJRA = new ItemVajra();
         TOOLBELT = (ItemGTToolbelt) register(new ItemGTToolbelt(GTValues.MODID, "toolbelt",
                 null, OpenGUIBehavior.INSTANCE));
         SWORD = register(ItemGTSword.Builder.of(GTValues.MODID, "sword")
@@ -375,6 +377,8 @@ public final class ToolItems {
     }
 
     public static void registerModels() {
+        ModelLoader.setCustomModelResourceLocation(VAJRA, 0,
+                new ModelResourceLocation(VAJRA.getRegistryName(), "inventory"));
         for (IGTTool tool : TOOLS) {
             if (tool == TOOLBELT) {
                 ModelLoader.setCustomMeshDefinition(tool.get(), s -> tool.getModelLocation());
@@ -392,6 +396,7 @@ public final class ToolItems {
     }
 
     public static void registerColors() {
+        Minecraft.getMinecraft().getItemColors().registerItemColorHandler(ItemVajra::getColor, VAJRA);
         TOOLS.forEach(
                 tool -> Minecraft.getMinecraft().getItemColors().registerItemColorHandler(tool::getColor, tool.get()));
     }

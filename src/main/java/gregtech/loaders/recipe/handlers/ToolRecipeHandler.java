@@ -503,6 +503,16 @@ public class ToolRecipeHandler {
                     'B', batteryItem.getStackForm());
         }
 
+        ModHandler.addShapedEnergyTransferRecipe("vajra", new ItemStack(ToolItems.VAJRA),
+                MetaItems.POWER_UNIT_IV::isItemEqual, false, false,
+                "PEP", "CFC", "RUR",
+                'P', new UnificationEntry(OrePrefix.plate, Materials.TungstenSteel),
+                'E', MetaItems.EMITTER_IV.getStackForm(),
+                'C', new UnificationEntry(OrePrefix.circuit, MarkerMaterials.Tier.IV),
+                'F', MetaItems.FIELD_GENERATOR_IV.getStackForm(),
+                'R', new UnificationEntry(OrePrefix.stick, Materials.Titanium),
+                'U', MetaItems.POWER_UNIT_IV.getStackForm());
+
         for (MetaValueItem batteryItem : batteryItems.get(LuV)) {
             if (ConfigHolder.tools.enableProspectors) {
                 ModHandler.addShapedEnergyTransferRecipe("prospector_luv_" + batteryItem.unlocalizedName,
