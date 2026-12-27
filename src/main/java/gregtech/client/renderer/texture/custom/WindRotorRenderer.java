@@ -19,8 +19,9 @@ public final class WindRotorRenderer {
 
     private static final Vector3 VERTICAL_AXIS = new Vector3(0, 1, 0);
     private static final Vector3 ROTOR_AXIS = new Vector3(0, 0, 1);
-    private static final int VERTICES_PER_BAR = 24;
-    private static final CCModel ROTOR = createRotor();
+    private static final int VERTICES_PER_BOX = 24;
+    private static final CCModel BLADES = createBlades();
+    private static final CCModel HUB = createHub();
 
     private WindRotorRenderer() {}
 
@@ -32,18 +33,33 @@ public final class WindRotorRenderer {
                 .rotate(Math.toRadians(angle), ROTOR_AXIS);
         TextureAtlasSprite sprite = Minecraft.getMinecraft().getTextureMapBlocks()
                 .getAtlasSprite("minecraft:blocks/iron_block");
-        ROTOR.render(renderState, transform, new IconTransformation(sprite), new ColourMultiplier(color << 8 | 0xff));
+        IconTransformation texture = new IconTransformation(sprite);
+        BLADES.render(renderState, transform, texture, new ColourMultiplier(color << 8 | 0xff));
+        HUB.render(renderState, transform, texture, new ColourMultiplier(0x707780ff));
     }
 
-    private static CCModel createRotor() {
-        CCModel model = CCModel.quadModel(2 * VERTICES_PER_BAR);
-        model.generateBlock(0, 0.375, 0, 0, 0.625, 1, 0.125);
-        // Stretch the geometry after generating the box so the UVs stay inside the texture.
-        Matrix4 bar = new Matrix4().translate(-0.5, -2.3125, 0.02).scale(1, 4.625, 1);
-        model.apply(bar, 0, 0, VERTICES_PER_BAR);
-        // Offset the second bar by half its thickness so the surfaces do not flicker at the joint.
-        Matrix4 crossbar = new Matrix4().translate(0, 0, 0.0625).rotate(Math.PI / 2, ROTOR_AXIS);
-        model.apply(crossbar, 0, VERTICES_PER_BAR, VERTICES_PER_BAR);
+    private static CCModel createBlades() {
+        CCModel model = CCModel.quadModel(4 * VERTICES_PER_BOX);
+        // Shape a unit box after UV mapping. Sweep the narrow tip back and pitch the blade.
+        model.generateBlock(0, 0, 0, 0, 1, 1, 1);
+        for (int i = 0; i < VERTICES_PER_BOX; i++) {
+            Vector3 point = model.verts[i].vec;
+            double radial = point.y;
+            double chord = (point.x - 0.5) * (0.46 - 0.26 * radial);
+            point.set(chord + 0.22 * radial, 0.18 + 2.22 * radial, 0.25 + chord * 0.35 + point.z * 0.08);
+        }
+        for (int i = 1; i < 4; i++) {
+            model.apply(new Matrix4().rotate(i * Math.PI / 2, ROTOR_AXIS), 0, i * VERTICES_PER_BOX, VERTICES_PER_BOX);
+        }
+        return model.computeNormals().computeLighting(LightModel.standardLightModel);
+    }
+
+    private static CCModel createHub() {
+        CCModel model = CCModel.quadModel(3 * VERTICES_PER_BOX);
+        model.generateBlock(0, 0.31, 0.31, 0, 0.69, 0.69, 0.2);
+        model.generateBlock(VERTICES_PER_BOX, 0.19, 0.19, 0.14, 0.81, 0.81, 0.44);
+        model.generateBlock(2 * VERTICES_PER_BOX, 0.3, 0.3, 0.44, 0.7, 0.7, 0.54);
+        model.apply(new Matrix4().translate(-0.5, -0.5, 0));
         return model.computeNormals().computeLighting(LightModel.standardLightModel);
     }
 }

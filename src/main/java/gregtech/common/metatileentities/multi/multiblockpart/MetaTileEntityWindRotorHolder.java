@@ -12,6 +12,7 @@ import gregtech.common.items.MetaItems;
 import gregtech.common.items.behaviors.AbstractMaterialPartBehavior;
 import gregtech.common.items.behaviors.TurbineRotorBehavior;
 import gregtech.common.metatileentities.multi.electric.generator.MetaTileEntityLargeWindTurbine;
+import gregtech.common.metatileentities.multi.electric.generator.WindTurbineMath;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
@@ -20,7 +21,6 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -38,9 +38,9 @@ public class MetaTileEntityWindRotorHolder extends MetaTileEntityRotorHolder imp
     private static final int CLEARANCE_RADIUS = 2;
     private static final int ACCELERATION = 64;
     private static final int DECELERATION = 128;
-    private static final float MAX_DEGREES_PER_TICK = 12.0f;
+    private static final float MAX_DEGREES_PER_TICK = 9.0f;
 
-    private int syncedSpeed;
+    private int syncedSpeed = -1;
     private float angle;
 
     public MetaTileEntityWindRotorHolder(ResourceLocation metaTileEntityId, int tier) {
@@ -98,10 +98,10 @@ public class MetaTileEntityWindRotorHolder extends MetaTileEntityRotorHolder imp
         int speed = getRotorSpeed();
         int target = 0;
         if (getController() instanceof MetaTileEntityLargeWindTurbine turbine && turbine.canDriveRotor(this)) {
-            int height = MathHelper.clamp(getPos().getY(), MIN_WIND_HEIGHT, FULL_WIND_HEIGHT);
-            double heightFactor = (height - MIN_WIND_HEIGHT) / (double) (FULL_WIND_HEIGHT - MIN_WIND_HEIGHT);
-            double windStrength = heightFactor * (2.0 - heightFactor);
-            target = (int) (getMaxRotorHolderSpeed() * windStrength);
+            World world = getWorld();
+            double wind = WindTurbineMath.strength(getPos().getY(), world.getTotalWorldTime(),
+                    world.isRaining(), world.isThundering());
+            target = (int) (getMaxRotorHolderSpeed() * wind);
         }
 
         if (!hasRotor()) {
@@ -113,7 +113,7 @@ public class MetaTileEntityWindRotorHolder extends MetaTileEntityRotorHolder imp
         }
         setCurrentSpeed(speed);
 
-        if (speed != syncedSpeed && (speed == 0 || speed == target || getOffsetTimer() % 5 == 0)) {
+        if (speed != syncedSpeed && (speed == 0 || getOffsetTimer() % 5 == 0)) {
             this.syncedSpeed = speed;
             writeCustomData(GregtechDataCodes.WIND_ROTOR_SPEED, buf -> buf.writeVarInt(syncedSpeed));
         }
@@ -128,7 +128,7 @@ public class MetaTileEntityWindRotorHolder extends MetaTileEntityRotorHolder imp
     }
 
     private float degreesPerTick() {
-        return MAX_DEGREES_PER_TICK * syncedSpeed / getMaxRotorHolderSpeed();
+        return MAX_DEGREES_PER_TICK * Math.max(0, syncedSpeed) / getMaxRotorHolderSpeed();
     }
 
     @Override

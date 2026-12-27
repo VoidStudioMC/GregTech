@@ -31,7 +31,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.Capability;
@@ -52,8 +51,6 @@ import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEnti
 public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                                             implements ITieredMetaTileEntity, IControllable {
 
-    private static final int NEUTRONIUM_ROTOR_POWER = 400;
-    private static final double MAX_OUTPUT_AMPS = 0.75;
     private static final int TICKS_PER_DAMAGE = 20;
 
     private MetaTileEntityWindRotorHolder rotorHolder;
@@ -129,7 +126,7 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
             if (produced > 0) {
                 if (++this.producingTicks == TICKS_PER_DAMAGE) {
                     this.producingTicks = 0;
-                    rotorHolder.damageRotor(1);
+                    rotorHolder.damageRotor(1 << (rotorHolder.getTier() - GTValues.EV));
                 }
                 markDirty();
             }
@@ -138,16 +135,8 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
     }
 
     private long calculateProduction() {
-        double rotorStrength = MathHelper.clamp(rotorHolder.getRotorPower() / (double) NEUTRONIUM_ROTOR_POWER, 0.0,
-                1.0);
-        int holderTier = rotorHolder.getTier();
-        double evOutput = GTValues.V[GTValues.EV] * MAX_OUTPUT_AMPS * (0.75 + 0.25 * rotorStrength);
-        double tierMultiplier = Math.pow(2.75 + 1.25 * rotorStrength, holderTier - GTValues.EV);
-        long holderLimit = (long) (GTValues.V[holderTier] * MAX_OUTPUT_AMPS);
-        long peak = Math.min(holderLimit, (long) (evOutput * tierMultiplier));
-        int maxSpeed = rotorHolder.getMaxRotorHolderSpeed();
-        long speed = MathHelper.clamp(rotorHolder.getRotorSpeed(), 0, maxSpeed);
-        return peak * speed / maxSpeed;
+        return WindTurbineMath.production(rotorHolder.getTier(), rotorHolder.getRotorPower(),
+                rotorHolder.getRotorSpeed(), rotorHolder.getMaxRotorHolderSpeed());
     }
 
     private void setProduction(long output) {
@@ -215,6 +204,10 @@ public class MetaTileEntityLargeWindTurbine extends MultiblockWithDisplayBase
                         list.add(KeyUtil.lang(TextFormatting.YELLOW, "gregtech.multiblock.wind_turbine.no_rotor"));
                         return;
                     }
+                    int speed = syncer.syncInt(() -> 100 * rotorHolder.getRotorSpeed() /
+                            rotorHolder.getMaxRotorHolderSpeed());
+                    list.add(KeyUtil.lang(TextFormatting.GRAY, "gregtech.multiblock.wind_turbine.speed",
+                            KeyUtil.number(TextFormatting.AQUA, speed, "%")));
                     int durability = syncer.syncInt(() -> rotorHolder.getRotorDurabilityPercent());
                     list.add(KeyUtil.lang(TextFormatting.GRAY, "gregtech.multiblock.wind_turbine.durability",
                             KeyUtil.number(TextFormatting.AQUA, durability, "%")));
