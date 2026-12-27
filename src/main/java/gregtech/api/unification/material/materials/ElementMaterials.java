@@ -29,7 +29,7 @@ public class ElementMaterials {
                 .ore()
                 .color(0x80C8F0)
                 .flags(EXT2_METAL, GENERATE_GEAR, GENERATE_SMALL_GEAR, GENERATE_RING, GENERATE_FRAME, GENERATE_SPRING,
-                        GENERATE_SPRING_SMALL, GENERATE_FINE_WIRE, GENERATE_DOUBLE_PLATE)
+                        GENERATE_SPRING_SMALL, GENERATE_FINE_WIRE, GENERATE_DOUBLE_PLATE, GENERATE_ROTOR)
                 .element(Elements.Al)
                 .toolStats(MaterialToolProperty.Builder.of(6.0F, 7.5F, 768, 2)
                         .enchantability(14).build())

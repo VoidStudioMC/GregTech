@@ -2,6 +2,8 @@ package gregtech.common.metatileentities.multi.electric.generator;
 
 import gregtech.api.GTValues;
 
+import net.minecraft.world.World;
+
 import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityWindRotorHolder.FULL_WIND_HEIGHT;
 import static gregtech.common.metatileentities.multi.multiblockpart.MetaTileEntityWindRotorHolder.MIN_WIND_HEIGHT;
 
@@ -12,7 +14,11 @@ public final class WindTurbineMath {
 
     private WindTurbineMath() {}
 
-    public static double strength(int y, long ticks, boolean rain, boolean thunder) {
+    public static double strength(World world, int y) {
+        return strength(y, world.getTotalWorldTime(), world.isRaining(), world.isThundering());
+    }
+
+    static double strength(int y, long ticks, boolean rain, boolean thunder) {
         double height = Math.max(0, Math.min(1, (y - MIN_WIND_HEIGHT) / (double) (FULL_WIND_HEIGHT - MIN_WIND_HEIGHT)));
         // Two overlapping gust cycles keep nearby rotors in sync without storing wind in the world.
         double gust = 0.72 + 0.15 * Math.sin(ticks / 193.0) + 0.08 * Math.sin(ticks / 53.0);

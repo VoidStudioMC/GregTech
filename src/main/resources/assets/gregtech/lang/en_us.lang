@@ -2516,6 +2516,9 @@ metaitem.prospector.tooltip.fluids=Scans Ores and Fluids in a %s Chunk Radius
 behavior.prospector.not_enough_energy=Not Enough Energy!
 behavior.prospector.added_waypoint=Waypoint added!
 
+metaitem.anemometer.name=Anemometer
+metaitem.anemometer.tooltip=Right-click in the air to measure wind strength at your current height
+behavior.anemometer.reading=Wind strength %s%% at Y=%s
 metaitem.tricorder_scanner.name=Portable Scanner
 metaitem.tricorder_scanner.tooltip=Tricorder
 metaitem.debug_scanner.name=Debug Scanner

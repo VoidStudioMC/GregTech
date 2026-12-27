@@ -33,6 +33,7 @@ import gregtech.common.covers.filter.SimpleItemFilter;
 import gregtech.common.covers.filter.SmartItemFilter;
 import gregtech.common.creativetab.GTCreativeTabs;
 import gregtech.common.entities.GTBoatEntity.GTBoatType;
+import gregtech.common.items.behaviors.AnemometerBehavior;
 import gregtech.common.items.behaviors.ClipboardBehavior;
 import gregtech.common.items.behaviors.ColorSprayBehaviour;
 import gregtech.common.items.behaviors.DataItemBehavior;
@@ -881,6 +882,11 @@ public class MetaItem1 extends StandardMetaItem {
         TREATED_WOOD_DOOR = addItem(476, "treated_wood_door")
                 .addComponents(new DoorBehavior(MetaBlocks.TREATED_WOOD_DOOR)).setBurnValue(200)
                 .setCreativeTabs(GTCreativeTabs.TAB_GREGTECH_DECORATIONS);
+
+        ANEMOMETER = addItem(477, "anemometer")
+                .addComponents(new AnemometerBehavior())
+                .setMaxStackSize(1)
+                .setCreativeTabs(GTCreativeTabs.TAB_GREGTECH_TOOLS);
 
         // Misc Crafting Items: ID 491-515
         ENERGIUM_DUST = addItem(491, "energium_dust");

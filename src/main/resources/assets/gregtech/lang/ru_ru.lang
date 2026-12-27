@@ -2185,6 +2185,9 @@ metaitem.prospector.tooltip.ores=Сканирует руды в радиусе %
 metaitem.prospector.tooltip.fluids=Сканирует руды и жидкости в радиусе %s чанка(ов)
 behavior.prospector.not_enough_energy=Недостаточно энергии!
 behavior.prospector.added_waypoint=Метка добавлена!
+metaitem.anemometer.name=Анемометр
+metaitem.anemometer.tooltip=ПКМ в воздухе — измерить силу ветра на текущей высоте
+behavior.anemometer.reading=Сила ветра — %s%%, высота Y=%s
 metaitem.tricorder_scanner.name=Портативный сканер
 metaitem.tricorder_scanner.tooltip=То что нужно
 metaitem.debug_scanner.name=Отладочный сканер

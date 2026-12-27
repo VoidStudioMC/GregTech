@@ -511,6 +511,7 @@ public final class MetaItems {
     public static MetaItem<?>.MetaValueItem PROSPECTOR_HV;
     public static MetaItem<?>.MetaValueItem PROSPECTOR_LUV;
 
+    public static MetaItem<?>.MetaValueItem ANEMOMETER;
     public static MetaItem<?>.MetaValueItem TRICORDER_SCANNER;
     public static MetaItem<?>.MetaValueItem DEBUG_SCANNER;
 
