@@ -40,13 +40,12 @@ public final class WindRotorRenderer {
 
     private static CCModel createBlades() {
         CCModel model = CCModel.quadModel(4 * VERTICES_PER_BOX);
-        // Shape a unit box after UV mapping. Sweep the narrow tip back and pitch the blade.
+        // Pitch a straight, constant-width blade after UV mapping.
         model.generateBlock(0, 0, 0, 0, 1, 1, 1);
         for (int i = 0; i < VERTICES_PER_BOX; i++) {
             Vector3 point = model.verts[i].vec;
-            double radial = point.y;
-            double chord = (point.x - 0.5) * (0.46 - 0.26 * radial);
-            point.set(chord + 0.22 * radial, 0.18 + 2.22 * radial, 0.25 + chord * 0.35 + point.z * 0.08);
+            double chord = (point.x - 0.5) * 0.46;
+            point.set(chord, 0.18 + 2.22 * point.y, 0.25 + chord * 0.35 + point.z * 0.08);
         }
         for (int i = 1; i < 4; i++) {
             model.apply(new Matrix4().rotate(i * Math.PI / 2, ROTOR_AXIS), 0, i * VERTICES_PER_BOX, VERTICES_PER_BOX);
