@@ -1,169 +1,126 @@
 {
   "textures": {
-    "particle": "#steel",
+    "particle": "gregtech:blocks/casings/solid/machine_casing_robust_tungstensteel",
     "steel": "gregtech:blocks/casings/solid/machine_casing_robust_tungstensteel",
-    "iv": "gregtech:blocks/casings/voltage/iv/side",
-    "grip": "minecraft:blocks/concrete_black",
-    "coil": "minecraft:blocks/gold_block",
-    "core": "minecraft:blocks/diamond_block"
+    "armor": "gregtech:blocks/casings/solid/machine_casing_clean_stainless_steel",
+    "black": "minecraft:blocks/concrete_black",
+    "core": "minecraft:blocks/snow",
+    "ruby": "minecraft:blocks/concrete_red",
+    "light": "minecraft:blocks/sea_lantern"
   },
   "display": {
-    "gui": {
-      "rotation": [
-        12,
-        -18,
-        -38
-      ],
-      "scale": [
-        1.04,
-        1.04,
-        1.04
-      ]
-    },
-    "ground": {
-      "translation": [
-        0,
-        2,
-        0
-      ],
-      "scale": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        180,
-        0
-      ]
-    },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        90,
-        0
-      ],
-      "translation": [
-        0,
-        3,
-        1
-      ],
-      "scale": [
-        0.9,
-        0.9,
-        0.9
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -30,
-        0
-      ],
-      "translation": [
-        1,
-        2,
-        0
-      ],
-      "scale": [
-        0.78,
-        0.78,
-        0.78
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        0
-      ],
-      "translation": [
-        0,
-        3,
-        1
-      ],
-      "scale": [
-        0.9,
-        0.9,
-        0.9
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        30,
-        0
-      ],
-      "translation": [
-        1,
-        2,
-        0
-      ],
-      "scale": [
-        0.78,
-        0.78,
-        0.78
-      ]
-    }
+    "gui": {"rotation": [66, -29, -6], "scale": [0.95, 0.95, 0.95]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
+    "fixed": {"rotation": [90, 0, 0], "scale": [0.95, 0.95, 0.95]},
+    "firstperson_righthand": {"rotation": [21, 13, -7], "translation": [-1.25, -0.25, -2], "scale": [0.48, 0.48, 0.48]},
+    "thirdperson_righthand": {"rotation": [90, 0, 0], "translation": [0, 1, 1], "scale": [0.65, 0.65, 0.65]},
+    "firstperson_lefthand": {"rotation": [21, 13, -7], "translation": [-1.25, -0.25, -2], "scale": [0.48, 0.48, 0.48]},
+    "thirdperson_lefthand": {"rotation": [90, 0, 0], "translation": [0, 1, 1], "scale": [0.65, 0.65, 0.65]}
   },
   "elements": [
     {
-      "from": [6.5, 0, 6.5], "to": [9.5, 1.5, 9.5],
+      "name": "Palm", "from": [4, 6.5, 5.5], "to": [12, 9, 11.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
+    },
+    {
+      "name": "Wrist", "from": [4.5, 6.7, 11.5], "to": [11.5, 8.9, 15],
       "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
     },
     {
-      "from": [7, 1.5, 7], "to": [9, 6, 9],
-      "faces": {"north": {"texture": "#grip"}, "south": {"texture": "#grip"}, "east": {"texture": "#grip"}, "west": {"texture": "#grip"}, "up": {"texture": "#grip"}, "down": {"texture": "#grip"}}
+      "name": "Cuff", "from": [4.25, 6.35, 12.5], "to": [11.75, 9.25, 14.75],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
     },
     {
-      "from": [6.6, 5, 6.6], "to": [9.4, 6, 9.4],
-      "faces": {"north": {"texture": "#coil"}, "south": {"texture": "#coil"}, "east": {"texture": "#coil"}, "west": {"texture": "#coil"}, "up": {"texture": "#coil"}, "down": {"texture": "#coil"}}
+      "name": "Cuff stripe", "from": [4.2, 6.3, 12], "to": [11.8, 9.3, 12.6],
+      "faces": {"north": {"texture": "#ruby"}, "south": {"texture": "#ruby"}, "east": {"texture": "#ruby"}, "west": {"texture": "#ruby"}, "up": {"texture": "#ruby"}, "down": {"texture": "#ruby"}}
     },
     {
-      "from": [5.5, 6, 6], "to": [10.5, 9.5, 10],
-      "faces": {"north": {"texture": "#iv"}, "south": {"texture": "#iv"}, "east": {"texture": "#iv"}, "west": {"texture": "#iv"}, "up": {"texture": "#iv"}, "down": {"texture": "#iv"}}
+      "name": "Wrist clasp", "from": [6, 9.25, 13], "to": [10, 9.6, 14.25],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
     },
     {
-      "from": [7, 6.75, 5.9], "to": [9, 8.75, 10.1],
-      "faces": {"north": {"texture": "#core"}, "south": {"texture": "#core"}, "east": {"texture": "#core"}, "west": {"texture": "#core"}, "up": {"texture": "#core"}, "down": {"texture": "#core"}}
+      "name": "Finger", "from": [4.05, 6.8, 1.5], "to": [5.85, 8.7, 5.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
     },
     {
-      "from": [4, 9.5, 6.5], "to": [12, 10.5, 9.5],
+      "name": "Fingertip", "from": [4.02, 6.75, 1.45], "to": [5.88, 8.9, 2.75],
       "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
     },
     {
-      "from": [6.5, 10.5, 6.5], "to": [9.5, 11.5, 9.5],
-      "faces": {"north": {"texture": "#coil"}, "south": {"texture": "#coil"}, "east": {"texture": "#coil"}, "west": {"texture": "#coil"}, "up": {"texture": "#coil"}, "down": {"texture": "#coil"}}
+      "name": "Knuckle", "from": [4.1499999999999995, 8.7, 3.9], "to": [5.75, 9.25, 5.5],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
     },
     {
-      "from": [7, 11.5, 7], "to": [9, 15.75, 9],
-      "faces": {"north": {"texture": "#core"}, "south": {"texture": "#core"}, "east": {"texture": "#core"}, "west": {"texture": "#core"}, "up": {"texture": "#core"}, "down": {"texture": "#core"}}
+      "name": "Finger", "from": [6.05, 6.8, 0.7], "to": [7.85, 8.7, 5.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
     },
     {
-      "from": [3.5, 10.5, 7], "to": [5.0, 14.5, 9],
+      "name": "Fingertip", "from": [6.02, 6.75, 0.6499999999999999], "to": [7.88, 8.9, 1.95],
       "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
     },
     {
-      "from": [3.4, 12, 6.9], "to": [5.1, 13, 9.1],
-      "faces": {"north": {"texture": "#coil"}, "south": {"texture": "#coil"}, "east": {"texture": "#coil"}, "west": {"texture": "#coil"}, "up": {"texture": "#coil"}, "down": {"texture": "#coil"}}
+      "name": "Knuckle", "from": [6.1499999999999995, 8.7, 3.9], "to": [7.75, 9.25, 5.5],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
     },
     {
-      "from": [4.0, 14.5, 7.25], "to": [5.5, 15.5, 8.75],
-      "faces": {"north": {"texture": "#iv"}, "south": {"texture": "#iv"}, "east": {"texture": "#iv"}, "west": {"texture": "#iv"}, "up": {"texture": "#iv"}, "down": {"texture": "#iv"}}
+      "name": "Finger", "from": [8.05, 6.8, 1.2], "to": [9.850000000000001, 8.7, 5.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
     },
     {
-      "from": [11, 10.5, 7], "to": [12.5, 14.5, 9],
+      "name": "Fingertip", "from": [8.020000000000001, 6.75, 1.15], "to": [9.88, 8.9, 2.45],
       "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
     },
     {
-      "from": [10.9, 12, 6.9], "to": [12.6, 13, 9.1],
-      "faces": {"north": {"texture": "#coil"}, "south": {"texture": "#coil"}, "east": {"texture": "#coil"}, "west": {"texture": "#coil"}, "up": {"texture": "#coil"}, "down": {"texture": "#coil"}}
+      "name": "Knuckle", "from": [8.15, 8.7, 3.9], "to": [9.75, 9.25, 5.5],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
     },
     {
-      "from": [10.5, 14.5, 7.25], "to": [12.0, 15.5, 8.75],
-      "faces": {"north": {"texture": "#iv"}, "south": {"texture": "#iv"}, "east": {"texture": "#iv"}, "west": {"texture": "#iv"}, "up": {"texture": "#iv"}, "down": {"texture": "#iv"}}
+      "name": "Finger", "from": [10.05, 6.8, 2.3], "to": [11.850000000000001, 8.7, 5.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
+    },
+    {
+      "name": "Fingertip", "from": [10.020000000000001, 6.75, 2.25], "to": [11.88, 8.9, 3.55],
+      "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
+    },
+    {
+      "name": "Knuckle", "from": [10.15, 8.7, 3.9], "to": [11.75, 9.25, 5.5],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
+    },
+    {
+      "name": "Thumb base", "from": [2.4, 6.55, 7], "to": [4, 8.65, 10.25],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
+    },
+    {
+      "name": "Thumb", "from": [1.45, 6.7, 5.35], "to": [3.4, 8.55, 7.75],
+      "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
+    },
+    {
+      "name": "Thumb guard", "from": [1.6, 8.55, 5.65], "to": [3.15, 8.9, 6.95],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
+    },
+    {
+      "name": "Backplate", "from": [4.5, 9, 6], "to": [11.5, 9.4, 11],
+      "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "east": {"texture": "#steel"}, "west": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}
+    },
+    {
+      "name": "Rail", "from": [4.75, 9.4, 6.35], "to": [5.75, 9.75, 10.65],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
+    },
+    {
+      "name": "Rail", "from": [10.25, 9.4, 6.35], "to": [11.25, 9.75, 10.65],
+      "faces": {"north": {"texture": "#armor"}, "south": {"texture": "#armor"}, "east": {"texture": "#armor"}, "west": {"texture": "#armor"}, "up": {"texture": "#armor"}, "down": {"texture": "#armor"}}
+    },
+    {
+      "name": "Socket", "from": [6, 9.4, 6.5], "to": [10, 9.7, 10.5],
+      "faces": {"north": {"texture": "#black"}, "south": {"texture": "#black"}, "east": {"texture": "#black"}, "west": {"texture": "#black"}, "up": {"texture": "#black"}, "down": {"texture": "#black"}}
+    },
+    {
+      "name": "Emitter", "from": [6.5, 9.7, 7], "to": [9.5, 10, 10],
+      "faces": {"north": {"texture": "#core", "tintindex": 0}, "south": {"texture": "#core", "tintindex": 0}, "east": {"texture": "#core", "tintindex": 0}, "west": {"texture": "#core", "tintindex": 0}, "up": {"texture": "#core", "tintindex": 0}, "down": {"texture": "#core", "tintindex": 0}}
+    },
+    {
+      "name": "Lens", "from": [7.35, 10, 7.85], "to": [8.65, 10.1, 9.15],
+      "faces": {"north": {"texture": "#light"}, "south": {"texture": "#light"}, "east": {"texture": "#light"}, "west": {"texture": "#light"}, "up": {"texture": "#light"}, "down": {"texture": "#light"}}
     }
   ]
 }

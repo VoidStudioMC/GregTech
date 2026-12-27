@@ -396,6 +396,7 @@ public final class ToolItems {
     }
 
     public static void registerColors() {
+        Minecraft.getMinecraft().getItemColors().registerItemColorHandler(ItemVajra::getColor, VAJRA);
         TOOLS.forEach(
                 tool -> Minecraft.getMinecraft().getItemColors().registerItemColorHandler(tool::getColor, tool.get()));
     }

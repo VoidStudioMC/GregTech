@@ -101,6 +101,21 @@ public final class ItemVajra extends Item {
         return ActionResult.newResult(EnumActionResult.SUCCESS, stack);
     }
 
+    private static boolean hasSilkTouch(ItemStack stack) {
+        return EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, stack) > 0;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean hasEffect(ItemStack stack) {
+        return !hasSilkTouch(stack) && super.hasEffect(stack);
+    }
+
+    static int getColor(ItemStack stack, int tintIndex) {
+        if (tintIndex != 0) return -1;
+        return hasSilkTouch(stack) ? 0x00F0FF : 0xF51B1C;
+    }
+
     static boolean toggleSilkTouch(ItemStack stack) {
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
         boolean enabled = enchantments.remove(Enchantments.SILK_TOUCH) == null;

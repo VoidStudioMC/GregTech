@@ -62,6 +62,17 @@ class ItemVajraTest {
     }
 
     @Test
+    void coreColorReplacesEnchantmentGlint() {
+        assertEquals(0xF51B1C, ItemVajra.getColor(stack, 0));
+        ItemVajra.toggleSilkTouch(stack);
+        assertFalse(stack.hasEffect());
+        assertEquals(1, EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, stack));
+        assertEquals(0x00F0FF, ItemVajra.getColor(stack.copy(), 0));
+        ItemVajra.toggleSilkTouch(stack);
+        assertEquals(0xF51B1C, ItemVajra.getColor(stack, 0));
+    }
+
+    @Test
     void silkTouchSurvivesCopyAndPreservesCharge() {
         battery.charge(50_000, GTValues.IV, true, false);
         assertTrue(ItemVajra.toggleSilkTouch(stack));
