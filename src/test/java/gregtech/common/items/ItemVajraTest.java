@@ -40,21 +40,21 @@ class ItemVajraTest {
     void requiresFullBlockCharge() {
         assertEquals(GTValues.IV, battery.getTier());
         assertEquals(25_600_000L, battery.getMaxCharge());
-        battery.charge(9_999, GTValues.IV, true, false);
+        battery.charge(8_191, GTValues.IV, true, false);
         assertEquals(0.0F, vajra.getDestroySpeed(stack, Blocks.STONE.getDefaultState()));
         battery.charge(1, GTValues.IV, true, false);
         assertTrue(vajra.getDestroySpeed(stack, Blocks.OBSIDIAN.getDefaultState()) >= 1500);
-        assertEquals(10_000L, battery.getCharge());
+        assertEquals(8_192L, battery.getCharge());
     }
 
     @Test
     void onlyServerConsumesCharge() {
-        battery.charge(20_000, GTValues.IV, true, false);
+        battery.charge(16_384, GTValues.IV, true, false);
         World server = new MiningWorld(false);
         vajra.onBlockDestroyed(stack, new MiningWorld(true), Blocks.STONE.getDefaultState(), BlockPos.ORIGIN, null);
-        assertEquals(20_000L, battery.getCharge());
+        assertEquals(16_384L, battery.getCharge());
         vajra.onBlockDestroyed(stack, server, Blocks.STONE.getDefaultState(), BlockPos.ORIGIN, null);
-        assertEquals(10_000L, battery.getCharge());
+        assertEquals(8_192L, battery.getCharge());
         ItemVajra.toggleSilkTouch(stack);
         vajra.onBlockDestroyed(stack, server, Blocks.GLASS.getDefaultState(), BlockPos.ORIGIN, null);
         assertEquals(0L, battery.getCharge());

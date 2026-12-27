@@ -38,7 +38,7 @@ import static gregtech.api.util.TextFormattingUtil.formatNumbers;
 public final class ItemVajra extends Item {
 
     private static final long CAPACITY = 25_600_000L;
-    private static final long COST = 10_000L;
+    private static final long COST = GTValues.V[GTValues.IV];
 
     public ItemVajra() {
         setRegistryName(GTValues.MODID, "vajra");
