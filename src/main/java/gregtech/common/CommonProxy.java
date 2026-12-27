@@ -251,6 +251,7 @@ public class CommonProxy {
             item.registerSubItems();
         }
 
+        registry.register(ToolItems.VAJRA);
         for (IGTTool tool : ToolItems.getAllTools()) {
             registry.register(tool.get());
         }
